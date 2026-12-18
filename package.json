@@ -1,0 +1,17 @@
+{
+  "name": "formulas-portfolio",
+  "version": "1.0.0",
+  "scripts": {
+    "setup": "npm install && node scripts/py.mjs -m pip install -r server/requirements.txt",
+    "typecheck": "tsc",
+    "build": "tsc && esbuild src/main.ts src/admin.ts --bundle --minify --format=esm --target=es2020 --outdir=dist && node scripts/py.mjs scripts/inline.py",
+    "start": "node scripts/py.mjs server/app.py",
+    "dev": "npm run build && node scripts/py.mjs server/app.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "simple-icons": "^16.41.0",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

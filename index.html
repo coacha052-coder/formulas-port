@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>formulas portfolio</title>
+  <meta name="description" content="links, live discord presence and what I'm listening to">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="loading">
+  <div class="glow" aria-hidden="true"></div>
+
+  <nav id="tabs" class="tabs" aria-label="sections"></nav>
+
+  <main class="wrap">
+   <div id="view-home" class="view">
+    <header class="profile">
+      <div class="avatar">
+        <img id="avatar" alt="" width="88" height="88">
+        <span id="status-dot" class="dot" data-status="offline"></span>
+      </div>
+      <h1 id="name" class="name">&nbsp;</h1>
+      <p id="handle" class="handle">&nbsp;</p>
+      <p id="custom-status" class="custom-status" hidden></p>
+    </header>
+
+    <section id="activity" class="card activity" aria-live="polite"></section>
+    <p id="lyric" class="lyric" aria-live="off"></p>
+
+    <nav id="links" class="links" aria-label="links"></nav>
+   </div>
+
+   <div id="view-projects" class="view" hidden>
+    <header class="page-head">
+      <h1 class="name">projects</h1>
+      <p class="handle">things I've built or am building</p>
+    </header>
+    <div id="projects" class="projects"></div>
+   </div>
+
+   <div id="view-portfolio" class="view" hidden>
+    <header class="page-head">
+      <h1 class="name">portfolio</h1>
+      <p class="handle">past work</p>
+    </header>
+    <div id="portfolio" class="projects"></div>
+   </div>
+
+    <footer id="footer" class="footer"></footer>
+  </main>
+
+  <div id="demo-badge" class="demo-badge" hidden>demo mode · add your discord id in src/config.ts</div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

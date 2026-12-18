@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>admin · formulas portfolio</title>
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="admin-body">
+  <div class="glow" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1 class="name">admin</h1>
+      <p class="handle"><a href="/#portfolio">← back to site</a></p>
+    </header>
+
+    <form id="login" class="card form" hidden>
+      <label>password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">log in</button>
+      <p class="msg" id="login-msg"></p>
+    </form>
+
+    <section id="panel" hidden>
+      <form id="editor" class="card form">
+        <div class="form-head">
+          <span class="title" id="editor-title">add work</span>
+          <button type="button" class="btn ghost" id="cancel-edit" hidden>cancel</button>
+        </div>
+        <label>title<input name="title" maxlength="120" required></label>
+        <label>description<textarea name="description" rows="3" maxlength="600"></textarea></label>
+        <div class="split">
+          <label>year<input name="year" maxlength="12" placeholder="2026"></label>
+          <label>tags<input name="tags" placeholder="design, branding"></label>
+        </div>
+        <label>link (optional)<input name="url" type="url" placeholder="https://"></label>
+        <label>image (png, jpg, gif, webp · max 10 MB)<input name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+        <label class="check" id="remove-wrap" hidden><input type="checkbox" name="remove_image" value="1"> remove current image</label>
+        <button class="btn primary" type="submit" id="save">add to portfolio</button>
+        <p class="msg" id="editor-msg"></p>
+      </form>
+
+      <div class="list-head">
+        <span class="label">portfolio · <span id="count">0</span></span>
+        <button class="btn ghost" id="logout">log out</button>
+      </div>
+      <div id="items" class="admin-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
